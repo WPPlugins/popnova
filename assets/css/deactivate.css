@@ -1,0 +1,9 @@
+#bapopup-deactivate-modal{position:fixed;z-index:99999;inset:0;background:rgb(24 24 24 / 50%);align-items:center;justify-content:center;backdrop-filter:blur(1.8px)}
+.bapopup-modal-content{background:#2d3748;padding:40px;border-radius:5px;max-width:500px;width:100%}
+.bapopup-modal-content *{color:#fff}
+.bapopup-modal-content h3{color:#ff2d20;font-size:23px;margin-top:0}
+.bapopup-modal-content .uninstall-options{display:flex;flex-direction:column;gap:10px}
+.bapopup-modal-content .button-group{margin-top:20px;display:flex;gap:15px;justify-content:flex-end}
+.bapopup-modal-content .button-group button{padding:7px 25px;font-size:13px;font-weight:bold;border-color:#000}
+#bapopup-deactivate-submit{background:#ff2d20;color:#fff}
+.bapopup-modal-content .button-group button:hover{border-color:#000!important;color:#fff!important;background:#a09d9d!important}

@@ -1,0 +1,69 @@
+/* Popnova – signup form inside the popups (uses the popup's button and text variables). */
+
+.bap-root .bap-formbox { width: 100%; max-width: 100%; }
+.bap-root .bap-form { display: grid; gap: 10px; width: 100%; margin: 0; }
+.bap-root .bap-form__row { display: flex; gap: 10px; width: 100%; }
+.bap-root .bap-form--stacked .bap-form__row { flex-direction: column; }
+.bap-root .bap-form--inline.bap-form--name .bap-form__row { flex-wrap: wrap; }
+.bap-root .bap-form--inline.bap-form--name .bap-form__input { flex: 1 1 140px; }
+
+.bap-root .bap-form__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--bap-btn-py, 12px) 14px;
+    border: 1px solid var(--bapf-border, #cbd5e1);
+    border-radius: var(--bapf-radius, 10px);
+    background: var(--bapf-bg, #fff);
+    color: var(--bapf-color, #0f172a);
+    font: inherit;
+    font-size: max(16px, calc(var(--bap-btn-size, 16px) * 0.95));
+    line-height: 1.2;
+    box-shadow: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.bap-root .bap-form__input::placeholder { color: var(--bapf-color, #0f172a); opacity: .55; }
+.bap-root .bap-form__input:focus {
+    outline: none;
+    border-color: var(--bap-btn-bg, #4f46e5);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bap-btn-bg, #4f46e5) 22%, transparent);
+}
+.bap-root .bap-form .bap-btn { flex: 0 0 auto; white-space: nowrap; }
+.bap-root .bap-form--stacked .bap-btn,
+.bap-root .bap-form--inline.bap-form--name .bap-btn { width: 100%; justify-content: center; }
+
+.bap-root .bap-form__consent {
+    display: flex; align-items: flex-start; gap: 8px; margin: 0;
+    font-size: 13px; line-height: 1.4; text-align: left; color: inherit; cursor: pointer;
+}
+.bap-root .bap-form__consent input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--bap-btn-bg, #4f46e5); }
+
+.bap-root .bap-form__msg { margin: 0; font-size: 14px; line-height: 1.4; }
+.bap-root .bap-form__msg:empty { display: none; }
+.bap-root .bap-form__msg.is-error { color: #dc2626; }
+.bap-root .bap-form.is-done .bap-form__row,
+.bap-root .bap-form.is-done .bap-form__consent { display: none; }
+.bap-root .bap-form.is-done .bap-form__msg { font-size: 16px; font-weight: 600; }
+.bap-root .bap-form.is-sending .bap-btn { opacity: .7; cursor: progress; }
+
+/* Hidden trap field (bots only). */
+.bap-root .bap-form__hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+
+/* Admin previews: the form is shown, not used. */
+.bap-root.bap-is-preview .bap-form { pointer-events: none; }
+
+/* Bars: everything on one line. */
+.bap-root.bap-mode-bar .bap-formbox { width: auto; flex: 1 1 320px; }
+
+@media (max-width: 480px) {
+    .bap-root .bap-form--inline .bap-form__row { flex-direction: column; }
+    .bap-root .bap-form--inline .bap-btn { width: 100%; justify-content: center; }
+}
+
+/* Extra fields */
+.bap-root .bap-form__select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.bap-root .bap-form__check + .bap-form__check { margin-top: -2px; }
